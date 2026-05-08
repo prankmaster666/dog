@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>You've Been Pranked!</title>
+</head>
+<body>
+    <h1>Enjoy the dogs!</h1>
+    <script>
+        // This function calls itself, creating an infinite loop
+        function infiniteDogs() {
+            const dogPics = [
+                "https://i.imgur.com/2c7p9n7.jpeg",
+                "https://i.imgur.com/8p1a3Lj.jpeg",
+                "https://i.imgur.com/3q4r5t6.jpeg"
+            ];
+            
+            const randomDog = dogPics[Math.floor(Math.random() * dogPics.length)];
+            
+            // Open a new window
+            window.open(randomDog, '_blank');
+
+            // Wait 200 milliseconds (0.2 seconds) and then call the function again
+            setTimeout(infiniteDogs, 200);
+        }
+
+        // Start the prank automatically when the page loads
+        window.onload = infiniteDogs;
+    </script>
+</body>
+</html>
